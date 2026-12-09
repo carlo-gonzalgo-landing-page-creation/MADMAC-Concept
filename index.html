@@ -199,6 +199,21 @@ picture{display:contents}.stage>picture>.wall,.stage>picture>.car{position:absol
 .svc li{font-family:'Sedgwick Ave Display',cursive;font-size:26px;line-height:1.1;display:flex;align-items:baseline;gap:10px}
 .svc li span{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--org)}
 @media (max-width:640px){.svc{padding:16px 18px;justify-content:flex-start}.svc li{font-size:22px}}
+@media (min-width:1101px){
+.hero{--band:clamp(184px,25svh,250px)}
+.stage{height:clamp(420px,calc(100svh - var(--band)),1100px)}
+.band{--px:clamp(40px,3.6vw,72px);--bw:clamp(230px,16vw,300px);--gp:clamp(44px,4vw,88px);grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t p c";align-items:center;gap:16px var(--gp);padding:clamp(16px,2.2svh,28px) var(--px)}
+.band>div:first-child{grid-area:t;align-self:center}
+.band>p{grid-area:p;align-self:center;max-width:720px;font-size:clamp(18px,1.35vw,25px);line-height:1.45;color:#EDE6DB}
+.band>.ctas{grid-area:c;align-self:center;display:flex;flex-direction:column;flex-wrap:nowrap;gap:12px;width:var(--bw)}.band>.ctas .btn{width:100%}
+.band h1{font-size:clamp(48px,4.3vw,84px);line-height:.9;letter-spacing:-.015em}
+.band .kick{font-size:clamp(12px,.85vw,15px);margin-bottom:8px}
+.band .btn{min-height:clamp(52px,6svh,64px);padding:0 clamp(26px,2vw,40px);font-size:clamp(15px,1vw,18px)}
+.band .btn.org{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.band::before{left:auto;right:calc(var(--px) + var(--bw) + var(--gp)/2 - 2px);width:12px;height:clamp(34px,5svh,52px)}
+.band::after{left:auto;right:calc(var(--px) + var(--bw) + var(--gp)/2 - 22px);width:8px;height:clamp(20px,3svh,30px)}
+}
+@media (min-width:901px) and (max-width:1100px){.hero{--band:200px}}
 </style>
 <div class="band">
 <div>
